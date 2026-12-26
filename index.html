@@ -2833,7 +2833,8 @@ const WEDDING_CONFIG = {
           outEl.className = "x-msg ok";
           formEl.reset();
           btn.disabled = false;
-          load();
+          try { var gDef = document.getElementById("r-guests"); if (gDef && !gDef.value) gDef.value = "1"; } catch (_) {}
+  load();
         })
         .catch(function () {
           outEl.textContent = "مقدرناش نسجّل التهنئة، جرّب تاني";
@@ -2848,7 +2849,8 @@ const WEDDING_CONFIG = {
       ev.preventDefault();
       var n = (document.getElementById("r-name").value || "").trim();
       if (!n) return;
-      var g = document.getElementById("r-guests").value;
+      var gEl = document.getElementById("r-guests");
+      var g = (gEl && gEl.value) ? gEl.value : "1";
       var att = rsvp.querySelector('input[name="att"]:checked').value;
       var txt = "تأكيد حضور فرح محمود و سلمى\nالاسم: " + n + "\nعدد الحضور: " + g + "\n" + att;
       window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(txt), "_blank");
