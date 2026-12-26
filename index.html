@@ -1625,6 +1625,50 @@ body.locked {
 .wax-seal{box-shadow:0 10px 22px rgba(140,95,0,.35), inset 0 2px 4px rgba(255,250,232,.75), inset 0 -3px 6px rgba(120,80,10,.45)}
 .open-hint-dot{background:#d9a400;box-shadow:0 0 10px rgba(217,164,0,.9)}
 
+.intro-title, .couple-names, .name-groom, .name-bride, .card-mini-names{
+  font-family: var(--font-serif) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+.intro-title{line-height:1.5 !important;font-size:clamp(1.75rem,8.2vw,2.9rem) !important}
+.couple-names,.name-groom,.name-bride,.card-mini-names{line-height:1.45 !important}
+
+#intro-screen .intro-title, #intro-screen .intro-title span,
+#invitation-main .couple-names, #invitation-main .name-groom, #invitation-main .name-bride,
+.card-mini-names, .card-mini-names span{
+  font-family: "El Messiri", "Lalezar", "Cairo", sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures contextual;
+  font-feature-settings: "liga" 1, "calt" 1, "rlig" 1, "mset" 1;
+  -webkit-text-stroke: 0;
+  word-spacing: 0;
+}
+.intro-title span[data-bind], .couple-names span, .name-groom, .name-bride{
+  display: inline; white-space: nowrap;
+}
+
+.x-agenda-grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:560px;margin:0 auto}
+.x-ag-card2{padding:0 !important;overflow:hidden}
+.x-ag-card2::after{display:none}
+.x-ag-photo{width:100%;aspect-ratio:16/10;overflow:hidden;background:#f3e4c6}
+.x-ag-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.x-ag-body{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 14px}
+.x-ag-body .detail-icon{width:40px;height:40px;margin-bottom:0}
+.x-ag-body .detail-icon svg{width:20px;height:20px}
+.x-ag-body .detail-heading{margin:0;font-size:1.12rem}
+.x-ag-card{display:grid;place-items:center;gap:10px;padding:16px 10px;text-align:center}
+.x-ag-card .ico{font-size:1.7rem;line-height:1;color:var(--gold);text-shadow:0 0 14px rgba(255,225,77,.9)}
+.x-ag-card .lbl{font-family:var(--font-serif);font-weight:700;color:var(--velvet-main);font-size:1.02rem;line-height:1.5}
+.x-agenda{list-style:none;margin:0 auto;padding:0;max-width:560px;display:grid;gap:0}
+.x-agenda li{display:flex;align-items:center;gap:14px;padding:14px 6px;border-bottom:1px dashed rgba(217,164,0,.45)}
+.x-agenda li:last-child{border-bottom:0}
+.x-ag-ico{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;
+  color:var(--gold-dark);font-size:.95rem;background:rgba(242,183,5,.14);
+  border:1px solid rgba(217,164,0,.55);box-shadow:inset 0 0 0 3px rgba(255,251,234,.9)}
+.x-ag-txt{font-family:var(--font-serif);font-weight:700;color:var(--velvet-main);font-size:1.05rem}
+
 /* ===== إضافات محمود و سلمى: الخريطة، المعرض، التهاني، تأكيد الحضور ===== */
 .x-map{margin-top:16px;border:1px solid var(--border-gold);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-soft);background:var(--surface-card)}
 .x-map iframe{display:block;width:100%;height:210px;border:0}
@@ -2274,21 +2318,59 @@ body.locked {
 
       <!-- 4. الخاتمة والدعاء -->
 
-      <!-- معرض الصور -->
-      <section class="section x-gallery-section">
+      <!-- أجندة الفرح -->
+      <section class="section x-agenda-section">
         <div class="container">
           <div class="section-header reveal">
-            <span class="section-kicker">صورنا</span>
-            <h2 class="section-title">لمحات من حكايتنا</h2>
+            <span class="section-kicker">ترتيب الليلة</span>
+            <h2 class="section-title">أجندة الفرح</h2>
           </div>
-          <div class="x-gal reveal">
-            <div class="x-ph wide"><span class="x-orn">&#10022;</span></div>
-            <div class="x-ph"><span class="x-orn">&#10022;</span></div>
-            <div class="x-ph"><span class="x-orn">&#10022;</span></div>
-            <div class="x-ph"><span class="x-orn">&#10022;</span></div>
-            <div class="x-ph"><span class="x-orn">&#10022;</span></div>
+          <!-- صور الأجندة: كل صورة في سطر واحد هنا — غيّر الـ id بس لما صور العروسين توصل -->
+          <div class="x-agenda-grid">
+            <article class="detail-card x-ag-card2 reveal">
+              <div class="x-ag-photo"><img src="https://images.pexels.com/photos/29624008/pexels-photo-29624008.jpeg?auto=compress&cs=tinysrgb&w=900" alt="استقبال الضيوف" loading="lazy" /></div>
+              <div class="x-ag-body">
+                <div class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"></path><circle cx="16.5" cy="9" r="2.6"></circle><path d="M14.8 14.6c2.9-.4 5.7 1.6 5.7 4.6"></path></svg></div>
+                <h3 class="detail-heading">استقبال الضيوف</h3>
+              </div>
+            </article>
+            <article class="detail-card x-ag-card2 reveal">
+              <div class="x-ag-photo"><img src="https://images.pexels.com/photos/34580007/pexels-photo-34580007.jpeg?auto=compress&cs=tinysrgb&w=900" alt="زفة العروسين" loading="lazy" /></div>
+              <div class="x-ag-body">
+                <div class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="4.6"></circle><circle cx="15" cy="12" r="4.6"></circle></svg></div>
+                <h3 class="detail-heading">زفة العروسين</h3>
+              </div>
+            </article>
+            <article class="detail-card x-ag-card2 reveal">
+              <div class="x-ag-photo"><img src="https://images.pexels.com/photos/7856735/pexels-photo-7856735.jpeg?auto=compress&cs=tinysrgb&w=900" alt="الدخلة" loading="lazy" /></div>
+              <div class="x-ag-body">
+                <div class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21"></path><path d="M4 21h16"></path><circle cx="15" cy="12.5" r="1"></circle></svg></div>
+                <h3 class="detail-heading">الدخلة</h3>
+              </div>
+            </article>
+            <article class="detail-card x-ag-card2 reveal">
+              <div class="x-ag-photo"><img src="https://images.pexels.com/photos/6310290/pexels-photo-6310290.jpeg?auto=compress&cs=tinysrgb&w=900" alt="العشاء" loading="lazy" /></div>
+              <div class="x-ag-body">
+                <div class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.2"></circle><circle cx="12" cy="12" r="3.2"></circle><path d="M4 4v5.5M6.5 4v5.5M4 9.5h2.5M5.2 9.5V20"></path><path d="M20 4c-1.6 1-2.4 2.6-2.4 4.6 0 1.4.7 2.2 1.8 2.6V20"></path></svg></div>
+                <h3 class="detail-heading">العشاء</h3>
+              </div>
+            </article>
+            <article class="detail-card x-ag-card2 reveal">
+              <div class="x-ag-photo"><img src="https://images.pexels.com/photos/12803187/pexels-photo-12803187.jpeg?auto=compress&cs=tinysrgb&w=900" alt="تقطيع التورتة" loading="lazy" /></div>
+              <div class="x-ag-body">
+                <div class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"></path><path d="M5.5 20v-5.5A2.5 2.5 0 0 1 8 12h8a2.5 2.5 0 0 1 2.5 2.5V20"></path><path d="M12 12V8"></path><path d="M12 5.2v1.6"></path></svg></div>
+                <h3 class="detail-heading">تقطيع التورتة</h3>
+              </div>
+            </article>
+            <article class="detail-card x-ag-card2 reveal">
+              <div class="x-ag-photo"><img src="https://images.pexels.com/photos/41560526/pexels-photo-41560526.jpeg?auto=compress&cs=tinysrgb&w=900" alt="ختام الحفل" loading="lazy" /></div>
+              <div class="x-ag-body">
+                <div class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.9z"></path></svg></div>
+                <h3 class="detail-heading">ختام الحفل</h3>
+              </div>
+            </article>
           </div>
-          <p class="x-gal-note reveal">هتتحط صورنا هنا أول ما توصل بإذن الله</p>
+</div>
         </div>
       </section>
 
@@ -2901,52 +2983,98 @@ const WEDDING_CONFIG = {
   // ------------------------------------------------------------
   // 8. زر إضافة الموعد للتقويم (.ics)
   // ------------------------------------------------------------
-  function setupCalendarDownload() {
-    const btn = document.getElementById("calendar-btn");
-    if (!btn) return;
+  // إضافة الموعد للتقويم: ملف ICS بينزّل + رابط Google Calendar كبديل
+  function buildIcs() {
+    const start = new Date(cfg.event.isoDate);
+    const end = new Date(start.getTime() + 4 * 60 * 60 * 1000);
+    const toIcsUtc = (d) =>
+      d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const title = `حفل زفاف ${cfg.couple.groom} & ${cfg.couple.bride}`;
+    const location = [cfg.venue.hallName, cfg.venue.address]
+      .filter(Boolean)
+      .join(" - ");
+    const desc = `حفل زفاف ${cfg.couple.groom} & ${cfg.couple.bride}\nاللوكيشن: ${buildLocationUrl()}`;
+    return [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "CALSCALE:GREGORIAN",
+      "PRODID:-//Dawati//Invite//AR",
+      "BEGIN:VEVENT",
+      "UID:mahmoud-salma-20270114@events-eg.github.io",
+      `DTSTAMP:${toIcsUtc(new Date())}`,
+      `DTSTART:${toIcsUtc(start)}`,
+      `DTEND:${toIcsUtc(end)}`,
+      `SUMMARY:${title}`,
+      `LOCATION:${location}`,
+      `DESCRIPTION:${desc}`,
+      `URL:${buildLocationUrl()}`,
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+  }
 
-    btn.addEventListener("click", () => {
-      const start = new Date(cfg.event.isoDate);
-      if (Number.isNaN(start.getTime())) return;
-      const end = new Date(start.getTime() + 4 * 60 * 60 * 1000);
+  function gcalUrl() {
+    const start = new Date(cfg.event.isoDate);
+    const end = new Date(start.getTime() + 4 * 60 * 60 * 1000);
+    const f = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const q = new URLSearchParams({
+      action: "TEMPLATE",
+      text: `حفل زفاف ${cfg.couple.groom} & ${cfg.couple.bride}`,
+      dates: `${f(start)}/${f(end)}`,
+      location: [cfg.venue.hallName, cfg.venue.address].filter(Boolean).join(" - "),
+      details: `اللوكيشن: ${buildLocationUrl()}`,
+    });
+    return "https://calendar.google.com/calendar/render?" + q.toString();
+  }
 
-      const toIcsUtc = (d) =>
-        d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-
-      const title = `حفل زفاف ${cfg.couple.groom} و ${cfg.couple.bride}`;
-      const location = [cfg.venue.hallName, cfg.venue.address]
-        .filter(Boolean)
-        .join(" - ");
-      const desc = `نتشرف بحضوركم لمشاركتنا فرحتنا — اللوكيشن: ${buildLocationUrl()}`;
-
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//YehiaShoroukWedding//AR",
-        "BEGIN:VEVENT",
-        `DTSTART:${toIcsUtc(start)}`,
-        `DTEND:${toIcsUtc(end)}`,
-        `SUMMARY:${title}`,
-        `LOCATION:${location}`,
-        `DESCRIPTION:${desc}`,
-        "END:VEVENT",
-        "END:VCALENDAR",
-      ].join("\r\n");
-
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  function addToCalendar() {
+    try {
+      const blob = new Blob([buildIcs()], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "wedding-yehia-shorouk.ics";
+      a.download = "mahmoud-salma-wedding.ics";
       document.body.appendChild(a);
       a.click();
       a.remove();
-      URL.revokeObjectURL(url);
-      showToast("تم تحميل ملف التقويم بنجاح 📅");
-    });
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast("تم تحميل ملف التقويم");
+    } catch (err) {
+      window.open(gcalUrl(), "_blank");
+    }
   }
 
-  // ------------------------------------------------------------
+  function setupCalendarDownload() {
+    const btn = document.getElementById("calendar-btn");
+    if (btn) btn.addEventListener("click", addToCalendar);
+
+    const targets = [document.querySelector(".intro-meta-line")];
+    const dateCard = document.querySelectorAll(".details-section .detail-card")[0];
+    if (dateCard) {
+      targets.push(
+        dateCard.querySelector(".detail-heading"),
+        dateCard.querySelector(".detail-primary"),
+        dateCard.querySelector(".detail-secondary")
+      );
+    }
+    targets.filter(Boolean).forEach((el) => {
+      el.style.cursor = "pointer";
+      el.setAttribute("role", "button");
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("title", "أضف الموعد للتقويم");
+      el.addEventListener("click", addToCalendar);
+      el.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          addToCalendar();
+        }
+      });
+    });
+
+    window.__gcalUrl = gcalUrl;
+    window.__icsText = buildIcs;
+  }
+
   // 9. أنيميشن ظهور العناصر مع السكرول
   // ------------------------------------------------------------
   function observeReveals() {
