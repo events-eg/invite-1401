@@ -2,6 +2,9 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
@@ -1486,6 +1489,7 @@ body.locked {
   color:var(--gold-dark);font-size:.95rem;background:rgba(242,183,5,.14);
   border:1px solid rgba(217,164,0,.55);box-shadow:inset 0 0 0 3px rgba(255,251,234,.9)}
 .x-ag-txt{font-family:var(--font-serif);font-weight:700;color:var(--velvet-main);font-size:1.05rem}
+#mute-toggle{ z-index: 99999 !important; pointer-events: auto !important; }
 /* ===== إضافات محمود و سلمى: الخريطة، المعرض، التهاني، تأكيد الحضور ===== */
 .x-map{margin-top:16px;border:1px solid var(--border-gold);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-soft);background:var(--surface-card)}
 .x-map iframe{display:block;width:100%;height:210px;border:0}
@@ -2861,5 +2865,158 @@ const WEDDING_CONFIG = {
   load();
 })();
     </script>
+<script>
+(function () {
+  var AUTO_DELAY = 2500;
+  var opened = false;
+  var playing = false;
+  var EVENTS = ["touchstart", "touchend", "touchmove", "pointerdown", "pointerup", "mousedown", "click", "keydown", "wheel"];
+  function audio() { return document.getElementById("bg-audio"); }
+  function btn() { return document.getElementById("mute-toggle"); }
+  function showBtn() { var b = btn(); if (b) b.classList.remove("hidden"); }
+  var AC = null, SRC = null;
+  function ensureCtx() {
+    try {
+      if (!AC) {
+        var C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        AC = new C();
+      }
+      if (AC.state === "suspended" && AC.resume) AC.resume();
+      if (!SRC && AC.createMediaElementSource) {
+        var a0 = audio();
+        if (a0) { SRC = AC.createMediaElementSource(a0); SRC.connect(AC.destination); }
+      }
+    } catch (e) {}
+  }
+  function tryPlay() {
+    var a = audio();
+    if (!a || !a.src) return;
+    if (!a.paused && !a.ended) { playing = true; unbind(); showBtn(); return; }
+    ensureCtx();               // فك قفل الصوت على iOS داخل نفس اللمسة
+    a.muted = false;
+    try { a.volume = 0.78; } catch (e) {}
+    var pr = a.play();
+    if (pr && pr.then) {
+      pr.then(function () { playing = true; window.__playErr = null; unbind(); showBtn(); })
+        .catch(function (e) { window.__playErr = (e && e.name) || "error"; });
+    }
+  }
+  function onGesture() { tryPlay(); }
+  function bind() {
+    EVENTS.forEach(function (ev) {
+      document.addEventListener(ev, onGesture, { capture: true, passive: true });
+      window.addEventListener(ev, onGesture, { capture: true, passive: true });
+    });
+    document.addEventListener("scroll", onGesture, { capture: true, passive: true });
+    window.addEventListener("scroll", onGesture, { capture: true, passive: true });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") tryPlay();
+    }, true);
+  }
+  function unbind() {
+    EVENTS.forEach(function (ev) {
+      document.removeEventListener(ev, onGesture, true);
+      window.removeEventListener(ev, onGesture, true);
+    });
+    document.removeEventListener("scroll", onGesture, true);
+    window.removeEventListener("scroll", onGesture, true);
+  }
+  // بعد أي تفاعل مع الزرار: لو إحنا اللي شغّلنا الصوت حالاً وفيه كتم، نفكّه
+  function lateUnmute() {
+    var a = audio();
+    if (!a) return;
+    if (!a.paused && a.muted && window.__justStarted && (Date.now() - window.__justStarted) < 1200) {
+      a.muted = false;
+      var bb = btn();
+      if (bb) bb.classList.remove("is-muted");
+    }
+  }
+  function bindOne(b) {
+    ["click"].forEach(function (ev) {
+      b.addEventListener(ev, function (e) {
+        var a = audio();
+        if (!a) return;
+        if (a.paused || a.ended) {
+          a.muted = false;
+          b.classList.remove("is-muted");
+          tryPlay();
+        } else {
+          a.muted = !a.muted;
+          b.classList.toggle("is-muted", a.muted);
+          b.setAttribute("aria-pressed", a.muted ? "true" : "false");
+        }
+        if (e && e.stopImmediatePropagation) e.stopImmediatePropagation();
+      }, false);
+    });
+  }
+  // زرار الصوت: لو الأغنية واقفة يشغّلها في نفس اللمسة، ولو شغالة يكتم/يفك
+  function bindButton() {
+    var b = btn();
+    if (!b) return;
+    // نشيل أي هاندلر قديم على الزرار (بنسخة جديدة) ونتحكم إحنا فيه بالكامل
+    if (!b.__cloned) {
+      var nb = b.cloneNode(true);
+      nb.__cloned = true;
+      b.parentNode.replaceChild(nb, b);
+      b = nb;
+      bindOne(b);
+    }
+    b.classList.remove("hidden");
+    if (!window.__lateBound) {
+      window.__lateBound = true;
+      ["click", "pointerup", "touchend"].forEach(function (ev) {
+        document.addEventListener(ev, lateUnmute, false);
+        window.addEventListener(ev, lateUnmute, false);
+      });
+    }
+    ["pointerup", "touchend", "click"].forEach(function (ev) {
+      b.addEventListener(ev, function (e) {
+        var a = audio();
+        if (!a) return;
+        if (a.paused || a.ended) {
+          window.__justStarted = Date.now();
+          a.muted = false;
+          var pr = a.play();
+          if (pr && pr.then) {
+            pr.then(function () { playing = true; showBtn(); }).catch(function () {});
+          }
+          if (e && e.stopImmediatePropagation) e.stopImmediatePropagation();
+          // بعض المتصفحات بتشغّل هاندلر الكتم القديم بعدنا — نفكّه بعد كل الهاندلرز
+          setTimeout(function () {
+            a.muted = false;
+            var bb = btn();
+            if (bb) bb.classList.remove("is-muted");
+          }, 0);
+        }
+      }, true);
+    });
+  }
+  function openNow() {
+    if (opened) return;
+    opened = true;
+    var t = document.getElementById("envelope-trigger");
+    if (t) t.click();
+    setTimeout(function () { tryPlay(); showBtn(); }, 200);
+  }
+  function boot() {
+    var t = document.getElementById("envelope-trigger");
+    if (t) t.addEventListener("click", function () { opened = true; showBtn(); }, true);
+    bind();
+    bindButton();
+    showBtn();
+    // مفيش فتح أوتوماتيك: الظرف بيتفتح بلمسة الزائر بس
+    // والصوت بيبدأ في نفس اللمسة
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+  window.addEventListener("load", function () {
+    setTimeout(function () { showBtn(); bindButton(); tryPlay(); }, 300);
+  });
+})();
+</script>
 </body>
 </html>
